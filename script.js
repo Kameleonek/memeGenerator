@@ -5,6 +5,7 @@ const textBottom = document.querySelector("#text-bottom");
 const downloadButton = document.querySelector("#download-button");
 
 let picture;
+downloadButton.style.display = "none";
 function updateMeme(canvas, picture, textTop, textBottom)
 {
     const ctx = canvas.getContext("2d");
@@ -38,12 +39,14 @@ chosenPicture.addEventListener("change", function(e)
     {
         console.log("Obrazek został załadowany");
         updateMeme(canvas, picture, textTop.value, textBottom.value);
+        downloadButton.style.display = "block";
     });
 });
 
 downloadButton.addEventListener("click", function() {
-    const link = document.createElement("a");
-    link.download = "meme.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    const dataURl = canvas.toDataURL("image/png")
+    const a = document.createElement("a");
+    a.download = "meme.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
 });
