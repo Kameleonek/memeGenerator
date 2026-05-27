@@ -15,39 +15,38 @@
   </head>
 
   <body>
- 
-  <div id="contener">
-    
-     <h1>
-       <img src="doge.png" width="100">
-    Meme generator
-    </h1>
-    
-    
-    <div id="panel">    
-      
-      <label id="picture-button">
-    <input type="file" id="select-picture"/>
-    Wybierz obrazek
-    
-</label>
- 
+    <button id="menu-toggle" class="menu-toggle">☰</button>
 
-  <h3>
-    Górny pasek
-    </h3>
-  <input type="text" id="text-top" class="textbox">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-content">
+        <h1 class="sidebar-title">
+          <img src="doge.png" width="80" alt="Doge">
+          Meme Generator
+        </h1>
 
-  <h3>
-    Dolny Pasek
-    </h3>
-  <input type="text" id="text-bottom" class="textbox">
-  <button id="generate-button">Generuj mema</button>
-  <button id="download-button">Pobierz mema</button>
+        <div id="panel">
+          <label id="picture-button">
+            <input type="file" id="select-picture"/>
+            Wybierz obrazek
+          </label>
+
+          <h3>Górny pasek</h3>
+          <input type="text" id="text-top" class="textbox" placeholder="Wpisz tekst górny">
+
+          <h3>Dolny Pasek</h3>
+          <input type="text" id="text-bottom" class="textbox" placeholder="Wpisz tekst dolny">
+
+          <button id="generate-button">Generuj mema</button>
+          <button id="download-button">Pobierz mema</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="contener" class="main-content">
+      <canvas id="meme"></canvas>
     </div>
-  <canvas id="meme"></canvas>
-    </div>
-  
+
+    <script src="script.js" defer></script>
   </body>
   
 </html>
