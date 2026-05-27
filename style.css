@@ -39,6 +39,7 @@ h1{
   font-family: 'Lato', sans-serif;
   font-size:20px;
   margin-bottom: 20px;
+  border-radius: 25px;
 }
 
 canvas {
@@ -52,7 +53,7 @@ canvas {
 
 
 
-#picture-button, #download-button {
+#picture-button, #download-button, #generate-button{
    display:block;
   width: 100%;
     padding: 20px;
@@ -60,15 +61,17 @@ background-color: #f5af19;
   text-align:center;
   font-size:25px;
   margin-bottom:50px;
+  border-radius: 25px;
+
 }
 
-#download-button{
+#download-button, #generate-button{
   border:none;
   color:white;
   
 }
 
-#picture-button:hover,#download-button:hover{
+#picture-button:hover,#download-button:hover, #generate-button:hover{
   
   cursor: pointer;
   opacity:0.8;

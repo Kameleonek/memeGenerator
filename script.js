@@ -2,9 +2,11 @@ const chosenPicture = document.querySelector("#select-picture");
 const canvas = document.querySelector("#meme");
 const textTop = document.querySelector("#text-top");
 const textBottom = document.querySelector("#text-bottom");
+const generateButton = document.querySelector("#generate-button");
 const downloadButton = document.querySelector("#download-button");
 
 let picture;
+generateButton.style.display = "none";
 downloadButton.style.display = "none";
 function updateMeme(canvas, picture, textTop, textBottom)
 {
@@ -30,17 +32,36 @@ function updateMeme(canvas, picture, textTop, textBottom)
 
 }
 
-chosenPicture.addEventListener("change", function(e) 
+chosenPicture.addEventListener("change", function(e)
 {
     const pictureURL = URL.createObjectURL(e.target.files[0]);
     picture = new Image();
     picture.src = pictureURL;
-    picture.addEventListener("load", function() 
+    picture.addEventListener("load", function()
     {
         console.log("Obrazek został załadowany");
         updateMeme(canvas, picture, textTop.value, textBottom.value);
+        generateButton.style.display = "block";
         downloadButton.style.display = "block";
     });
+});
+
+generateButton.addEventListener("click", function() {
+    if (picture) {
+        updateMeme(canvas, picture, textTop.value, textBottom.value);
+    }
+});
+
+textTop.addEventListener("input", function() {
+    if (picture) {
+        updateMeme(canvas, picture, textTop.value, textBottom.value);
+    }
+});
+
+textBottom.addEventListener("input", function() {
+    if (picture) {
+        updateMeme(canvas, picture, textTop.value, textBottom.value);
+    }
 });
 
 downloadButton.addEventListener("click", function() {
