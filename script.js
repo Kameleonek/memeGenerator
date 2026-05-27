@@ -4,10 +4,26 @@ const textTop = document.querySelector("#text-top");
 const textBottom = document.querySelector("#text-bottom");
 const generateButton = document.querySelector("#generate-button");
 const downloadButton = document.querySelector("#download-button");
+const menuToggle = document.querySelector("#menu-toggle");
+const sidebar = document.querySelector("#sidebar");
 
 let picture;
 generateButton.style.display = "none";
 downloadButton.style.display = "none";
+
+// Menu toggle dla mobilnych
+menuToggle.addEventListener("click", function() {
+    sidebar.classList.toggle("active");
+});
+
+// Zamknij menu przy kliknięciu na link
+document.querySelectorAll("#panel button, #panel label").forEach(element => {
+    element.addEventListener("click", function() {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+        }
+    });
+});
 function updateMeme(canvas, picture, textTop, textBottom)
 {
     const ctx = canvas.getContext("2d");
